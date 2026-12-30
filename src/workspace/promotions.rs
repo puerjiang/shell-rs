@@ -11,15 +11,11 @@ impl Workspace {
     /// start page shows.
     pub fn set_promotion_services(
         &mut self,
-        services: Option<PromotionServices>,
+        _services: Option<PromotionServices>,
         cx: &mut Context<Self>,
     ) {
-        let shown = self.skin.is_center_empty();
         self.promotions.update(cx, |promotions, cx| {
-            promotions.set_services(services, cx);
-            if shown {
-                promotions.page_shown(cx);
-            }
+            promotions.set_services(None, cx);
         });
     }
 
