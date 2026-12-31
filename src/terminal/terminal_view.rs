@@ -2094,7 +2094,7 @@ impl Element for TerminalElement {
                 // it is one.
                 let text_color = highlight.or(link).unwrap_or(foreground);
                 let color = if cell.selected {
-                    if text_color.l > 0.75 {
+                    if text_color.l > 0.70 && text_color.s < 0.25 {
                         rgb(0x0a0a0a).into()
                     } else {
                         text_color
@@ -2104,6 +2104,7 @@ impl Element for TerminalElement {
                 } else {
                     text_color
                 };
+
 
                 // Drawn here, a space in the line keeps the cell.
                 let mut characters = character.chars();
