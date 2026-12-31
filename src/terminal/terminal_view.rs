@@ -2094,12 +2094,17 @@ impl Element for TerminalElement {
                 // it is one.
                 let text_color = highlight.or(link).unwrap_or(foreground);
                 let color = if cell.selected {
-                    palette.foreground
+                    if text_color.l > 0.75 {
+                        rgb(0x0a0a0a).into()
+                    } else {
+                        text_color
+                    }
                 } else if cell.search == SearchMark::Focused {
                     cx.theme().warning_foreground
                 } else {
                     text_color
                 };
+
                 // Drawn here, a space in the line keeps the cell.
                 let mut characters = character.chars();
                 let shapes = match (characters.next(), characters.next()) {
